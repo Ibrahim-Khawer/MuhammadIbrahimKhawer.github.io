@@ -1,1292 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Ibrahim Khawer | Data Analyst Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #7e22ce;
-            --dark: #1e293b;
-            --darker: #0f172a;
-            --light: #f8fafc;
-            --gray: #64748b;
-            --success: #10b981;
-            --transition: all 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--darker);
-            color: var(--light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        section {
-            padding: 100px 0;
-        }
-
-        h1, h2, h3, h4 {
-            line-height: 1.2;
-            margin-bottom: 1rem;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            position: relative;
-            display: inline-block;
-            margin-bottom: 3rem;
-        }
-
-        h2:after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 2px;
-        }
-
-        p {
-            margin-bottom: 1.5rem;
-            color: var(--gray);
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            color: white;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Header & Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 20px 0;
-            transition: var(--transition);
-        }
-
-        header.scrolled {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 15px 0;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: var(--primary);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 30px;
-        }
-
-        .nav-links a {
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .nav-links a:after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a:hover:after {
-            width: 100%;
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.2), transparent 50%),
-                        radial-gradient(circle at bottom left, rgba(126, 34, 206, 0.2), transparent 50%);
-            z-index: -1;
-        }
-
-        .hero-content {
-            max-width: 700px;
-        }
-
-        .hero h1 {
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, #fff, var(--primary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 15px;
-        }
-
-        .hero-social {
-            display: flex;
-            gap: 15px;
-            margin-top: 25px;
-        }
-
-        .hero-social .social-link {
-            width: 45px;
-            height: 45px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 1.1rem;
-        }
-
-        .hero-social .social-link:hover {
-            background: var(--primary);
-            transform: translateY(-3px);
-            border-color: var(--primary);
-        }
-
-        .hero-image {
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 45%;
-            height: 80%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            opacity: 0.1;
-            z-index: -1;
-            animation: morph 8s ease-in-out infinite;
-        }
-
-        @keyframes morph {
-            0% {
-                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            }
-            50% {
-                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
-            }
-            100% {
-                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            }
-        }
-
-        /* Skills Section */
-        .skills {
-            background-color: var(--dark);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .skill-card {
-            background: rgba(30, 41, 59, 0.7);
-            border-radius: 15px;
-            padding: 30px;
-            text-align: center;
-            transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .skill-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-            border-color: var(--primary);
-        }
-
-        .skill-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            color: var(--primary);
-        }
-
-        .skill-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            background: var(--dark);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .project-img {
-            height: 200px;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .project-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .project-card:hover .project-img img {
-            transform: scale(1.1);
-        }
-
-        .project-content {
-            padding: 25px;
-        }
-
-        .project-content h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-
-        .project-tag {
-            background: rgba(37, 99, 235, 0.2);
-            color: var(--primary);
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 10px;
-        }
-
-        /* About Section */
-        .about {
-            background-color: var(--dark);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-text p {
-            margin-bottom: 20px;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .stat {
-            text-align: center;
-            padding: 20px;
-            background: rgba(30, 41, 59, 0.7);
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .stat-text {
-            font-size: 0.9rem;
-            color: var(--gray);
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .about-image img {
-            width: 100%;
-            border-radius: 15px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Contact Section */
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: row;
-            gap: 40px;
-        }
-
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            text-align: center;
-            min-width: 250px;
-        }
-
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-            background: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-        }
-
-        .contact-form {
-            background: var(--dark);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            color: white;
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        textarea.form-control {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--darker);
-            padding: 50px 0 20px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-about p {
-            margin-bottom: 20px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-        }
-
-        .social-link {
-            width: 40px;
-            height: 40px;
-            background: var(--dark);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .social-link:hover {
-            background: var(--primary);
-            transform: translateY(-5px);
-        }
-
-        .footer-links h4, .footer-contact h4 {
-            margin-bottom: 20px;
-            font-size: 1.2rem;
-        }
-
-        .footer-links ul {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-
-        .footer-links a {
-            color: var(--gray);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .footer-links a:hover {
-            color: var(--primary);
-        }
-
-        .footer-contact p {
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            h1 {
-                font-size: 2.8rem;
-            }
-            
-            h2 {
-                font-size: 2.2rem;
-            }
-            
-            .about-content, .contact-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .footer-content {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background: var(--darker);
-                flex-direction: column;
-                align-items: center;
-                justify-content: flex-start;
-                padding-top: 50px;
-                transition: var(--transition);
-            }
-            
-            .nav-links.active {
-                left: 0;
-            }
-            
-            .nav-links li {
-                margin: 15px 0;
-            }
-            
-            .hero-btns {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .hero-image {
-                display: none;
-            }
-            
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 576px) {
-            h1 {
-                font-size: 2.2rem;
-            }
-            
-            h2 {
-                font-size: 1.8rem;
-            }
-            
-            section {
-                padding: 70px 0;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Particle Background */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: -1;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ibrahim Khawer | Data Analyst: Pipelines, Experiments, Dashboards</title>
+<meta name="description" content="Data analyst who builds Databricks pipelines, runs A/B tests and ships Power BI and Tableau dashboards. SQL, Python, PySpark, Statistics.">
+<meta property="og:title" content="Muhammad Ibrahim Khawer | Data Analyst">
+<meta property="og:description" content="$3.97M pipeline analysis, 588K-row A/B test, executive dashboards.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#fff; --ink:#0f1c2b; --muted:#4f5f6f; --line:#d6dee5;
+  --accent:#0f766e; --mark:#f2a900; --navy:#0c1824; --navy-ink:#e9eff4; --navy-muted:#9fb1c0;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1720;--surface:#16222e;--ink:#e8eef3;--muted:#a2b0bc;--line:#27394a;--accent:#2dd4bf;--navy:#08111a}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:10px}
+.lede{color:var(--muted);max-width:62ch;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;padding:12px 22px;border-radius:8px;font:700 1rem var(--body);text-decoration:none;border:2px solid var(--mark);background:var(--mark);color:#1a1300;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{padding:8px 14px;font-size:.95rem;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+header{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid #1e3042;color:var(--navy-ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font:800 1.15rem var(--head);text-decoration:none}
+.nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-weight:600;color:var(--navy-muted);padding:6px 0;border-bottom:2px solid transparent}
+.nav ul a:hover,.nav ul a.on{color:#fff;border-color:var(--mark)}
+.menu{display:none;background:none;border:1px solid #2c4156;color:inherit;border-radius:8px;padding:6px 12px;font:600 .95rem var(--body);cursor:pointer}
+
+.hero{background:var(--navy);color:var(--navy-ink);padding:84px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;color:var(--navy-muted);border:1px solid #243a4f;padding:5px 14px;border-radius:999px;margin-bottom:22px}
+.status i{width:8px;height:8px;border-radius:50%;background:#34d399}
+h1{font-size:clamp(2.5rem,6vw,4.3rem);font-weight:800;margin-bottom:18px}
+.hero .sub{font:600 clamp(1.15rem,2.2vw,1.5rem) var(--head);color:var(--mark);margin-bottom:16px;letter-spacing:-.01em}
+.hero p.lede{color:var(--navy-muted);font-size:1.15rem;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chart{width:100%;height:auto}
+.chart .g{stroke:#223a50}.chart .b{fill:#14a597;transform-origin:bottom;transform-box:fill-box;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.chart .b:nth-child(2n){animation-delay:.08s}.chart .b:nth-child(3n){animation-delay:.16s}.chart .h{fill:var(--mark)}
+.chart .l{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s .5s ease forwards}
+@keyframes rise{from{transform:scaleY(0)}}@keyframes draw{to{stroke-dashoffset:0}}
+.ledger{margin-top:64px;border-top:1px solid #1e3042;display:grid;grid-template-columns:repeat(4,1fr)}
+.ledger div{padding:22px 20px 26px 0}
+.ledger b{display:block;font:800 clamp(1.6rem,3vw,2.3rem) var(--head);color:#fff}
+.ledger span{color:var(--navy-muted);font-size:.95rem}
+
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:22px}
+.col h3{font-size:1.2rem;margin-bottom:6px}
+.col p{color:var(--muted);font-size:.98rem;margin-bottom:14px}
+.col ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.col li{font-size:.88rem;font-weight:600;padding:3px 10px;border-radius:6px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;margin-top:8px}
+.flow div{position:relative;padding:18px 16px 0 0;border-top:3px solid var(--ink);counter-increment:s}
+.flow div:before{content:counter(s);position:absolute;top:-15px;left:0;width:27px;height:27px;border-radius:50%;background:var(--mark);color:#1a1300;font:800 .9rem/27px var(--head);text-align:center}
+.flow b{display:block;font:700 1.05rem var(--head);margin:10px 0 2px}
+.flow span{color:var(--muted);font-size:.93rem;display:block;line-height:1.45}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 16px;border-radius:999px;font:600 .95rem var(--body);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card.feat{grid-column:1/-1;flex-direction:row}
+.shot{aspect-ratio:16/9;background:linear-gradient(135deg,var(--accent),var(--mark));overflow:hidden}
+.card.feat .shot{flex:0 0 44%;aspect-ratio:auto}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:1.25rem}
+.body p{color:var(--muted);font-size:1rem}
+.res{border-left:4px solid var(--mark);padding-left:12px;font-weight:700;color:var(--ink)!important}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:6px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.body .btn{align-self:flex-start;margin-top:6px}
+
+.about .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+.about p{margin-bottom:16px;max-width:62ch}
+.photo{width:100%;height:420px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--line)}
+.contact{background:var(--navy);color:var(--navy-ink)}
+.contact .lede{color:var(--navy-muted)}
+footer{background:var(--navy);padding:24px 0;color:var(--navy-muted);font-size:.93rem;text-align:center;border-top:1px solid #1e3042}
+
+@media(max-width:900px){
+  .hero .wrap,.about .wrap{grid-template-columns:1fr}
+  .stack{grid-template-columns:1fr}.ledger{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr;gap:26px}.flow div{padding-right:0}
+  .card.feat{flex-direction:column}.card.feat .shot{flex:none;aspect-ratio:16/9}
+  .menu{display:block}
+  .nav ul{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--navy);padding:8px 24px 16px;border-bottom:1px solid #1e3042}
+  .nav ul.open{display:flex}.nav ul a{display:block;padding:12px 0}
+  section{padding:60px 0}.photo{height:320px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.chart .l{stroke-dashoffset:0}}
+</style>
 </head>
 <body>
-    <!-- Particle Background -->
-    <div id="particles-js"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home">M. Ibrahim Khawer</a>
+    <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
 
-    <!-- Header & Navigation -->
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <a class="logo">Portfolio</a>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <div class="menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Muhammad Ibrahim Khawer</h1>
-                <h2>Data Analyst</h2>
-                <p>Transforming complex data into actionable insights. Specializing in SQL, Python, Power BI, Tableau and Excel to drive data-informed decisions.</p>
-                <div class="hero-btns">
-                    <a href="#projects" class="btn">View My Work</a>
-                  <!-- This is an HTML comment  <a href="#about" class="btn">About Me</a>  -->
-                 <!--   <a href="files/Muhammad_Ibrahim_Khawer_Resume.pdf" target="_blank" class="btn">View Resume</a>-->
-                    <a href="#about" class="btn">About Me</a>
-                </div>
-            </div>
-            <div class="hero-social">
-                <a href="https://www.linkedin.com/in/ibrahim-khawer/" class="btn" target="_blank" class="social-link">
-                    
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/Ibrahim-Khawer" class="btn" target="_blank" class="social-link">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-        </div>
-            <div class="hero-image"></div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3>SQL</h3>
-                    <p>Expert in complex queries, data manipulation, and database management for insightful data analysis.</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">
-                        <i class="fab fa-python"></i>
-                    </div>
-                    <h3>Python</h3>
-                    <p>Proficient in data analysis, visualization, and automation using Pandas, NumPy, and Matplotlib.</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h3>Power BI</h3>
-                    <p>Creating interactive dashboards and reports to visualize data and drive business decisions.</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">
-                        <i class="fas fa-chart-pie"></i>
-                    </div>
-                    <h3>Tableau</h3>
-                    <p>Designing compelling data visualizations that tell stories and reveal hidden patterns.</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">
-                        <i class="fas fa-file-excel"></i>
-                    </div>
-                    <h3>Excel</h3>
-                    <p>Advanced data analysis, pivot tables, and complex formulas for business intelligence and reporting.</p>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Statistics</h3>
-                    <p>Hypothesis testing, A/B testing, and statistical modeling for data-driven decision making.</p>
-                </div>
-
-                
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-<section id="projects" class="projects">
-    <div class="container">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-
-            <!-- Project 0 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/sales_performance_pipeline_project.png" alt="End-to-End Sales Data Pipeline">
-                </div>
-                <div class="project-content">
-                    <h3>End-to-End Sales Data Pipeline</h3>
-                    <p>Built an end-to-end data pipeline and star schema reporting layer in Databricks to analyze $3.97M+ in revenue across 1,000+ transactions. Developed automated ETL workflows using PySpark and Delta Lake to ingest, clean, and model raw sales data into business-ready Power BI datasets for executive reporting.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Databricks</span>
-                        <span class="project-tag">PySpark</span>
-                        <span class="project-tag">SQL</span>
-                        <span class="project-tag">Power BI</span>
-                        <span class="project-tag">ETL Pipeline</span>
-                        <span class="project-tag">Data Modeling</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/medallion-pipeline-project" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 1 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/abtesting.png" alt="A/B Testing for Marketing Ads">
-                </div>
-                <div class="project-content">
-                    <h3>A/B Testing for Marketing Ads</h3>
-                    <p>Statistical analysis of 588,000+ user interactions to determine optimal advertising strategy, identifying commercial ads as 43% more effective than PSAs through rigorous hypothesis testing and data-driven insights.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Statistics</span>
-                        <span class="project-tag">A/B Testing</span>
-                        <span class="project-tag">Hypothesis Testing</span>
-                        <span class="project-tag">Data Analysis</span>
-                        <span class="project-tag">Data Visualization</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/ab-testing-for-marketing-ads" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-           <!-- Project 2 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/ecommerce_performance.png" alt="E-commerce Performance Overview">
-                </div>
-                <div class="project-content">
-                    <h3>E-commerce Performance Overview</h3>
-                    <p>End-to-end analytics solution using Python and Power BI to drive revenue growth through customer segmentation, product optimization, and strategic discount planning.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Power BI</span>
-                        <span class="project-tag">Pandas</span>
-                        <span class="project-tag">Customer Segmentation</span>
-                        <span class="project-tag">Business Analytics</span>
-                        <span class="project-tag">Data Visualization</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/E-commerce-Performance-Overview" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Project 3 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/british_airway_reviews.png" alt="British Airways Reviews">
-                </div>
-                <div class="project-content">
-                    <h3>British Airways Reviews</h3>
-                    <p>Customer experience analysis using Tableau to identify satisfaction drivers, aircraft performance gaps, and regional service patterns for strategic airline service improvements.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Tableau</span>
-                        <span class="project-tag">Customer Experience</span>
-                        <span class="project-tag">Service Analytics</span>
-                        <span class="project-tag">Data Visualization</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://public.tableau.com/app/profile/muhammad.ibrahim.khawer/viz/BritishAirwaysReviews_17641624480150/Story1" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Project 4 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/superstore_analytics_dashboard.png" alt="Superstore Sales Dashboard">
-                </div>
-                <div class="project-content">
-                    <h3>Superstore Sales Dashboard</h3>
-                    <p>Comprehensive Power BI dashboard analyzing $2.3M+ in sales across 15+ product categories, providing insights into profitability, regional performance, and customer segmentation for retail business optimization.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Power BI</span>
-                        <span class="project-tag">Sales Analytics</span>
-                        <span class="project-tag">Profitability Analysis</span>
-                        <span class="project-tag">Retail Analytics</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/superstore-sales-dashboard" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 5 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/clinical_risk_heart.png" alt="Clinical Risk Analysis for Heart Failure Mortality">
-                </div>
-                <div class="project-content">
-                    <h3>Clinical Risk Analysis for Heart Failure Mortality</h3>
-                    <p>Healthcare analytics dashboard using Tableau to identify high-risk patients through clinical variable analysis, enabling data-driven decisions for patient care prioritization and mortality risk reduction.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Tableau</span>
-                        <span class="project-tag">Healthcare Analytics</span>
-                        <span class="project-tag">Risk Analysis</span>
-                        <span class="project-tag">Clinical Data</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://public.tableau.com/app/profile/muhammad.ibrahim.khawer/viz/ClinicalRiskAnalysisforHeartFailureMortality/Story1" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-           <!-- Project 6 -->
-
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/coffee_sales_dashboard.png" alt="Coffee Sales Dashboard">
-                </div>
-                <div class="project-content">
-                    <h3>Coffee Sales Dashboard</h3>
-                    <p>Excel dashboard analyzing regional sales performance, product trends, and customer purchasing patterns to optimize coffee product strategy and identify key growth opportunities.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Excel</span>
-                        <span class="project-tag">Dashboard</span>
-                        <span class="project-tag">Sales Analysis</span>
-                        <span class="project-tag">Pivot Tables</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/coffee-sales-dashboard-excel" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-             <!-- Project 7 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/power bi.png" alt="Power BI Survey Dashboard">
-                </div>
-                <div class="project-content">
-                    <h3>Data Professionals Survey Insights</h3>
-                    <p>This Power BI dashboard visualizes survey insights from data professionals, highlighting trends and key takeaways for industry understanding.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Power BI</span>
-                        <span class="project-tag">Survey Analysis</span>
-                        <span class="project-tag">Dashboard</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="files/Data Professionals Survey Insights Dashboard (Power BI).pdf" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Project 8 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/data cleaning picture-sql project.jpg" alt="Workforce Layoffs SQL Data Cleaning Project">
-                </div>
-                <div class="project-content">
-                    <h3>Workforce Layoffs Data Cleaning</h3>
-                    <p>Transformed raw layoffs data into a clean format to uncover trends and insights, making the dataset ready for analysis and reporting.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">SQL</span>
-                        <span class="project-tag">Data Cleaning</span>
-                        <span class="project-tag">Data Analysis</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/PortfolioProjects/blob/main/Portfolio%20Project%20-%20Data%20Cleaning.sql" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 9 -->
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/cryptocurrency.jpg" alt="Crypto Price Tracker">
-                </div>
-                <div class="project-content">
-                    <h3>Crypto Price Tracker API</h3>
-                    <p>Built a Python API to track live cryptocurrency prices, providing up-to-date market information and trends.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">API</span>
-                        <span class="project-tag">Cryptocurrency</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/PortfolioProjects/blob/main/Crypto%20Price%20Tracker%20API%20with%20Python.ipynb" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-            
-
-           
-            <!-- commented out
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/walmart.png" alt="Walmart Web Scraping Project">
-                </div>
-                <div class="project-content">
-                    <h3>Walmart Web Scraping Analysis</h3>
-                    <p>Scraped Walmart product data to analyze pricing trends and identify patterns for business insights.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Web Scraping</span>
-                        <span class="project-tag">Data Analysis</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Ibrahim-Khawer/PortfolioProjects/blob/main/Walmart%20Web%20Scraping%20Analysis.ipynb" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-            -->
-
-            <!--commented out
-            <div class="project-card fade-in">
-                <div class="project-img">
-                    <img src="images/tableau.jpg" alt="Airbnb Tableau Dashboard">
-                </div>
-                <div class="project-content">
-                    <h3>Airbnb Tableau Dashboards</h3>
-                    <p>Interactive Tableau dashboards exploring Airbnb data to uncover trends, patterns, and actionable insights for decision-making.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Tableau</span>
-                        <span class="project-tag">Data Visualization</span>
-                        <span class="project-tag">Dashboard</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://public.tableau.com/app/profile/muhammad.ibrahim.khawer/viz/AirBnBFullProject_17631960993870/Dashboard1" target="_blank" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-            -->    
-
-
-
-        </div>
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="status"><i></i>Open to data analyst roles</span>
+      <h1>Muhammad Ibrahim Khawer</h1>
+      <p class="sub">Data Analyst: pipelines, experiments, dashboards</p>
+      <p class="lede">I take raw data from ingestion to the decision: modeled in SQL and PySpark, tested with statistics, and presented in Power BI and Tableau.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+        <!-- Add when ready: <a class="btn ghost" href="files/Muhammad_Ibrahim_Khawer_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> -->
+      </div>
     </div>
+    <svg class="chart" viewBox="0 0 400 280" role="img" aria-label="Decorative bar chart with a rising trend line">
+      <g class="g"><line x1="20" x2="390" y1="50" y2="50"/><line x1="20" x2="390" y1="110" y2="110"/><line x1="20" x2="390" y1="170" y2="170"/><line x1="20" x2="390" y1="230" y2="230"/></g>
+      <g><rect class="b" x="36" y="180" width="34" height="50" rx="3"/><rect class="b" x="88" y="150" width="34" height="80" rx="3"/><rect class="b" x="140" y="165" width="34" height="65" rx="3"/><rect class="b" x="192" y="110" width="34" height="120" rx="3"/><rect class="b" x="244" y="90" width="34" height="140" rx="3"/><rect class="b" x="296" y="60" width="34" height="170" rx="3"/><rect class="b h" x="348" y="30" width="34" height="200" rx="3"/></g>
+      <polyline class="l" points="53,160 105,128 157,142 209,88 261,68 313,38 365,12"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="ledger" style="width:100%;grid-column:1/-1">
+      <div><b>$3.97M+</b><span>revenue modeled in a Databricks pipeline</span></div>
+      <div><b>588K+</b><span>interactions in an A/B test</span></div>
+      <div><b>43%</b><span>higher effectiveness found for commercial ads</span></div>
+      <div><b>$2.3M+</b><span>sales analyzed in a Power BI dashboard</span></div>
+    </div>
+  </div>
 </section>
 
-               
-                <!-- commented out
-                <div class="project-card fade-in">
-                    <div class="project-img">
-                        <img src="images/walmart.png" alt="Walmart Web Scraping Project">
-                    </div>
-                    <div class="project-content">
-                        <h3>Walmart Web Scraping Analysis</h3>
-                        <p>Scraped Walmart product data to analyze pricing trends and identify patterns for business insights.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">Web Scraping</span>
-                            <span class="project-tag">Data Analysis</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Ibrahim-Khawer/PortfolioProjects/blob/main/Walmart%20Web%20Scraping%20Analysis.ipynb" target="_blank" class="btn">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                -->
+<section id="skills">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <p class="lede">Grouped by the job each tool does, not just listed.</p>
+    <div class="stack">
+      <div class="col"><h3>Data engineering</h3><p>Getting data clean, modeled and reliable.</p><ul><li>SQL</li><li>PySpark</li><li>Delta Lake</li><li>Databricks</li><li>ETL</li><li>Star schema</li></ul></div>
+      <div class="col"><h3>Analysis and statistics</h3><p>Answering the question with evidence.</p><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>A/B testing</li><li>Hypothesis testing</li></ul></div>
+      <div class="col"><h3>BI and reporting</h3><p>Getting the answer in front of stakeholders.</p><ul><li>Power BI</li><li>Tableau</li><li>Excel</li><li>Pivot tables</li><li>Dashboards</li><li>Data storytelling</li></ul></div>
+    </div>
+  </div>
+</section>
 
-                <!--commented out
-                <div class="project-card fade-in">
-                    <div class="project-img">
-                        <img src="images/tableau.jpg" alt="Airbnb Tableau Dashboard">
-                    </div>
-                    <div class="project-content">
-                        <h3>Airbnb Tableau Dashboards</h3>
-                        <p>Interactive Tableau dashboards exploring Airbnb data to uncover trends, patterns, and actionable insights for decision-making.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Tableau</span>
-                            <span class="project-tag">Data Visualization</span>
-                            <span class="project-tag">Dashboard</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://public.tableau.com/app/profile/muhammad.ibrahim.khawer/viz/AirBnBFullProject_17631960993870/Dashboard1" target="_blank" class="btn">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                -->    
+<section id="process" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>How I work</h2>
+    <p class="lede">The same path on every project, from raw file to recommendation.</p>
+    <div class="flow">
+      <div><b>Ingest</b><span>Load raw sources into a reliable landing layer</span></div>
+      <div><b>Clean</b><span>Fix duplicates, nulls and inconsistent formats</span></div>
+      <div><b>Model</b><span>Shape it into business-ready tables</span></div>
+      <div><b>Analyze</b><span>Explore, segment and test with statistics</span></div>
+      <div><b>Communicate</b><span>Dashboards and clear recommendations</span></div>
+    </div>
+  </div>
+</section>
 
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Each one shows the result first, then the tools behind it.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by tool"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
 
+<section class="about" id="about" style="background:var(--surface);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <p>I’m a data analyst who likes turning messy, raw data into clear answers. I work across the stack: cleaning and modeling in SQL and PySpark, testing ideas with statistics, and presenting results in Power BI and Tableau.</p>
+      <p>I care about work that is reproducible and easy for non-technical stakeholders to act on, which is why most projects here include both the code and a finished dashboard or story.</p>
+      <p>Outside of projects, I keep learning new tools and look for better ways to visualize and explain data.</p>
+      <!-- Add your degree, certifications (e.g. PL-300, Tableau, Databricks) and any work experience here. Recruiters look for these first. -->
+    </div>
+    <img class="photo" src="images/mypicture.jpg" alt="Portrait of Muhammad Ibrahim Khawer" loading="lazy">
+  </div>
+</section>
 
-            </div>
-        </div>
-    </section>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p class="lede">I’m looking for data analyst roles and open to freelance projects. Based in the USA.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:ibrahmkhawer15@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ibrahim-khawer/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Ibrahim-Khawer" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="tel:+16892513757">+1 (689) 251-3757</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2025 Muhammad Ibrahim Khawer. All rights reserved.</div></footer>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I'm a passionate data analyst with expertise in transforming raw data into meaningful insights that drive business decisions. My background includes working with various data analysis tools and technologies to solve complex problems.</p>
-                    <p>I specialize in SQL for data querying and manipulation, Python for data analysis and automation, and visualization tools like Power BI and Tableau to create compelling data stories.</p>
-                    <p>When I'm not analyzing data, I enjoy learning about new technologies, contributing to open-source projects, and exploring innovative ways to visualize and interpret data.</p>
-                    
-                    <div class="about-stats">
-                        <div class="stat">
-                            <div class="stat-number">10+</div>
-                            <div class="stat-text">Projects Completed</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">5+</div>
-                            <div class="stat-text">Tools Mastered</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <img src="images/mypicture.jpg" alt="Muhammad Ibrahim Khawer" style="width:100%; height:400px; object-fit:cover; border-radius:15px; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div>
-                            <h3>Location</h3>
-                            <p>Based in USA</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div>
-                            <h3>Phone</h3>
-                            <p><a href="tel:+16892513757">+1 (689) 251-3757</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h3>Email</h3>
-                            <p><a href="mailto:ibrahmkhawer15@gmail.com">ibrahmkhawer15@gmail.com</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-share-alt"></i>
-                        </div>
-                        <div>
-                            <h3>Social Media</h3>
-                            <div class="social-links">
-                                <a href="https://www.linkedin.com/in/ibrahim-khawer/" target="_blank" class="social-link">
-                                    
-                                    <i class="fa-brands fa-linkedin"></i>
-                                </a>
-                                <a href="https://github.com/Ibrahim-Khawer" target="_blank" class="social-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="copyright">
-                <p>&copy; 2025 Muhammad Ibrahim Khawer. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script>
-        // Navigation Scroll Effect
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // Mobile Menu Toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-
-        menuToggle.addEventListener('click', function() {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', function() {
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Scroll Animation
-        const fadeElements = document.querySelectorAll('.fade-in');
-
-        const fadeInOnScroll = function() {
-            fadeElements.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
-                
-                if (elementTop < window.innerHeight - elementVisible) {
-                    element.classList.add('visible');
-                }
-            });
-        };
-
-        window.addEventListener('scroll', fadeInOnScroll);
-        // Initial check in case elements are already in view
-        fadeInOnScroll();
-
-        // Particles.js Background
-        particlesJS("particles-js", {
-            particles: {
-                number: { value: 80, density: { enable: true, value_area: 800 } },
-                color: { value: "#2563eb" },
-                shape: { type: "circle" },
-                opacity: { value: 0.5, random: true },
-                size: { value: 3, random: true },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#2563eb",
-                    opacity: 0.2,
-                    width: 1
-                },
-                move: {
-                    enable: true,
-                    speed: 2,
-                    direction: "none",
-                    random: true,
-                    straight: false,
-                    out_mode: "out",
-                    bounce: false
-                }
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: {
-                    onhover: { enable: true, mode: "grab" },
-                    onclick: { enable: true, mode: "push" },
-                    resize: true
-                },
-                modes: {
-                    grab: { distance: 140, line_linked: { opacity: 0.5 } },
-                    push: { particles_nb: 4 }
-                }
-            },
-            retina_detect: true
-        });
-    </script>
+<script>
+const GH='https://github.com/Ibrahim-Khawer/', TB='https://public.tableau.com/app/profile/muhammad.ibrahim.khawer/viz/';
+const projects=[
+ {t:'End-to-End Sales Data Pipeline',img:'sales_performance_pipeline_project.png',f:1,cat:['Python','SQL','Power BI'],
+  r:'Modeled $3.97M+ in revenue across 1,000+ transactions into executive-ready reporting.',
+  d:'Medallion-style pipeline and star schema in Databricks. PySpark and Delta Lake ETL ingests, cleans and models raw sales data into Power BI datasets.',
+  tags:['Databricks','PySpark','SQL','Power BI','ETL','Data Modeling'],url:GH+'medallion-pipeline-project'},
+ {t:'A/B Testing for Marketing Ads',img:'abtesting.png',cat:['Python'],
+  r:'Commercial ads were 43% more effective than PSAs across 588,000+ interactions.',
+  d:'Hypothesis testing to decide the better advertising strategy.',
+  tags:['Python','Statistics','A/B Testing','Visualization'],url:GH+'ab-testing-for-marketing-ads'},
+ {t:'E-commerce Performance Overview',img:'ecommerce_performance.png',cat:['Python','Power BI'],
+  r:'Customer segments, product priorities and discount plan to grow revenue.',
+  d:'End-to-end analysis in Python and Power BI.',
+  tags:['Python','Power BI','Pandas','Segmentation'],url:GH+'E-commerce-Performance-Overview'},
+ {t:'Superstore Sales Dashboard',img:'superstore_analytics_dashboard.png',cat:['Power BI'],
+  r:'$2.3M+ in sales across 15+ product categories, broken down by profit and region.',
+  d:'Power BI dashboard on profitability, regional performance and customer segments.',
+  tags:['Power BI','Sales Analytics','Profitability'],url:GH+'superstore-sales-dashboard'},
+ {t:'British Airways Reviews',img:'british_airway_reviews.png',cat:['Tableau'],
+  r:'Surfaced satisfaction drivers, aircraft performance gaps and regional patterns.',
+  d:'Tableau story to guide airline service improvements.',
+  tags:['Tableau','Customer Experience','Service Analytics'],url:TB+'BritishAirwaysReviews_17641624480150/Story1'},
+ {t:'Clinical Risk Analysis for Heart Failure Mortality',img:'clinical_risk_heart.png',cat:['Tableau'],
+  r:'Identifies high-risk patients from clinical variables to prioritize care.',
+  d:'Healthcare analytics dashboard built in Tableau.',
+  tags:['Tableau','Healthcare','Risk Analysis'],url:TB+'ClinicalRiskAnalysisforHeartFailureMortality/Story1'},
+ {t:'Coffee Sales Dashboard',img:'coffee_sales_dashboard.png',cat:['Excel'],
+  r:'Regional sales, product trends and buying patterns in one view.',
+  d:'Excel dashboard with pivot tables to guide product strategy.',
+  tags:['Excel','Dashboard','Pivot Tables'],url:GH+'coffee-sales-dashboard-excel'},
+ {t:'Data Professionals Survey Insights',img:'power bi.png',cat:['Power BI'],
+  r:'Industry trends and key takeaways from data professionals.',
+  d:'Power BI dashboard on survey responses.',
+  tags:['Power BI','Survey Analysis'],url:'files/Data Professionals Survey Insights Dashboard (Power BI).pdf'},
+ {t:'Workforce Layoffs Data Cleaning',img:'data cleaning picture-sql project.jpg',cat:['SQL'],
+  r:'Raw layoffs data cleaned and ready for analysis.',
+  d:'SQL cleaning workflow: duplicates, standardization and nulls.',
+  tags:['SQL','Data Cleaning'],url:GH+'PortfolioProjects/blob/main/Portfolio%20Project%20-%20Data%20Cleaning.sql'},
+ {t:'Crypto Price Tracker API',img:'cryptocurrency.jpg',cat:['Python'],
+  r:'Live cryptocurrency prices pulled through an API.',
+  d:'Python script for up-to-date market tracking.',
+  tags:['Python','API'],url:GH+'PortfolioProjects/blob/main/Crypto%20Price%20Tracker%20API%20with%20Python.ipynb'}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+const cats=['All',...new Set(projects.flatMap(p=>p.cat))];
+function render(cat){
+  const list=projects.filter(p=>cat==='All'||p.cat.includes(cat));
+  grid.innerHTML=list.map(p=>`<article class="card${p.f&&cat==='All'?' feat':''}">
+    <div class="shot"><img src="images/${encodeURI(p.img)}" alt="${esc(p.t)} preview" loading="lazy" onerror="this.remove()"></div>
+    <div class="body"><h3>${esc(p.t)}</h3><p class="res">${esc(p.r)}</p><p>${esc(p.d)}</p>
+    <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    <a class="btn sm" href="${encodeURI(p.url)}" target="_blank" rel="noopener">View project</a></div></article>`).join('');
+  filters.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat===cat));
+}
+filters.innerHTML=cats.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="false">${c}</button>`).join('');
+filters.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)render(c.dataset.cat)});
+render('All');
+const menu=document.querySelector('.menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+</script>
 </body>
 </html>
-
-
